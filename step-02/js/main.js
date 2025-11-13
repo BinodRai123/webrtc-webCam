@@ -35,6 +35,7 @@ function gotLocalMediaStream(mediaStream) {
   localStream = mediaStream;
   trace('Received local stream.');
   callButton.disabled = false;  // Enable call button.
+  console.log(mediaStream);
 }
 
 // Handles error by logging a message to the console.
@@ -81,6 +82,7 @@ remoteVideo.addEventListener('onresize', logResizedVideo);
 
 // Connects with new peer candidate.
 function handleConnection(event) {
+  console.log("event -> ", event);
   const peerConnection = event.target;
   const iceCandidate = event.candidate;
 
@@ -239,6 +241,7 @@ function callAction() {
   // Add local stream to connection and create offer to connect.
   localPeerConnection.addStream(localStream);
   trace('Added local stream to localPeerConnection.');
+  console.log("localpeerConnection ->", localPeerConnection);
 
   trace('localPeerConnection createOffer start.');
   localPeerConnection.createOffer(offerOptions)
@@ -266,6 +269,7 @@ hangupButton.addEventListener('click', hangupAction);
 
 // Gets the "other" peer connection.
 function getOtherPeer(peerConnection) {
+  console.log("localpeerConnection -> ", localPeerConnection, "peerConnection -> ", peerConnection)
   return (peerConnection === localPeerConnection) ?
       remotePeerConnection : localPeerConnection;
 }

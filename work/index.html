@@ -13,9 +13,15 @@
 
   <h1>Realtime communication with WebRTC</h1>
 
-  <video autoplay playsinline></video>
+  <video id="lcoalVideo" autoplay playsinline></video>
+  <video id="remoteVideo" autoplay playsinline></video>
 
-  <script src="js/main.js"></script>
+  <button id="startButton" >start</button>
+  <button id="callButton" >Call</button>
+  <button id="handupButton" >Hang Up</button>
+
+  <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+  <script src="../step-02/js/main.js"></script>
 
 </body>
 

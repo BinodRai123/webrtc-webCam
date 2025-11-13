@@ -7,8 +7,8 @@ video {
   width: 320px;
   /* filter: hue-rotate(255deg) saturate(200%); */
   /* filter: sepia(60%); */
-  /* filter: grayscale(80%); */
+  filter: grayscale(80%);
   /* filter: contrast(120%); */
   /* filter: brightness(1.3); */
-  filter: blur(2px);
+  /* filter: blur(2px); */
 }
